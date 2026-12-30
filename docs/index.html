@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigía · Monitor de procesos en español para Arch Linux</title>
+<meta name="description" content="Descubre qué hace cada proceso, reparte la CPU y detecta minería de criptomonedas en Arch Linux. Software libre en español.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007870'/%3E%3Cpath d='M3 16H10L14 7L18 25L22 16H29' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<script src="app.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="inicio">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="pulse" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor" stroke="none"/><path d="M4 16H10L14 7L18 25L22 16H28" stroke="white" stroke-width="2.6"/></symbol>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#pulse"/></svg>Vigía</a>
+<nav aria-label="Principal"><a href="#funciones">Funciones</a><a href="#instalacion">Instalación</a><a href="#cambio">CPU ↔ GPU</a><a href="#faq">Preguntas frecuentes</a></nav>
+<button id="theme" aria-label="Modo oscuro" aria-pressed="false" title="Cambiar tema"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button>
+</div></header>
+<main>
+<div class="hero"><div class="wrap split">
+<div>
+<div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 1Q10 7 8 10l4 3-5-2-6 12 8-4q0-8 6 0l8 4-4-7-4-3 3 1z"/></svg>Arch Linux · x86_64</div>
+<h1>Entiende qué hace <em>tu equipo.</em></h1>
+<p class="subtitle">Monitor de procesos en español para Arch Linux</p>
+<p>Vigía te explica qué hace cada programa, cuánto consume y si usa la CPU o la GPU. Reparte el rendimiento y detecta la minería de criptomonedas.</p>
+<div class="actions">
+<a class="primary" href="https://github.com/melvinfranco99/vigia/releases/latest/download/vigia-x86_64.pkg.tar.zst"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Descargar instalador</a>
+<a href="https://github.com/melvinfranco99/vigia/releases/latest/download/instalar-vigia.sh"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></svg>Script de instalación</a>
+</div>
+<small>Software libre · Licencia MIT</small>
+</div>
+<div class="window" role="img" aria-label="Ejemplo de Vigía con cuatro procesos, kworker protegido, alerta de minería de XMRig y reparto de CPU entre Firefox al 70 % y Blender al 30 %.">
+<div class="title"><svg><use href="#pulse"/></svg>Vigía <span>−　 □　 ×</span></div>
+<div class="panel">
+<div class="row"><strong>Procesos</strong><span class="live">En tiempo real</span></div>
+<table><thead><tr><th>Proceso</th><th>Descripción</th><th>Dispositivo</th><th>CPU</th></tr></thead>
+<tbody>
+<tr><td><i>F</i>Firefox</td><td>Navegador web</td><td><b>GPU integrada</b></td><td>18 %</td></tr>
+<tr><td><i>B</i>Blender</td><td>Modelado 3D</td><td><b>GPU dedicada</b></td><td>12 %</td></tr>
+<tr><td><i><svg><use href="#chip"/></svg></i>kworker <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></td><td>Tarea interna del núcleo</td><td><b class="cpu">CPU</b></td><td>1 %</td></tr>
+<tr><td><i>X</i>xmrig</td><td>Minero de criptomonedas</td><td><b class="cpu">CPU</b></td><td>54 %</td></tr>
+</tbody></table>
+<div class="alert"><svg viewBox="0 0 24 24"><path d="M12 3 1 21h22zM12 10v4m0 3v.2"/></svg>Minería detectada · xmrig</div>
+<div class="row">Reparto de rendimiento <span>100 %</span></div>
+<div class="track">Firefox<div style="--share:70%"></div>70 %</div>
+<div class="track">Blender<div style="--share:30%"></div>30 %</div>
+</div></div>
+</div></div>
+<section class="wrap" id="funciones">
+<h2>Funciones</h2>
+<div class="grid">
+<article><svg aria-hidden="true"><use href="#list"/></svg><h3>Procesos en español</h3><p>Si ves «kworker», sabrás que es una tarea interna del núcleo. Agrupa los procesos por aplicación en la vista simple o examínalos uno a uno en la detallada.</p></article>
+<article><svg aria-hidden="true"><use href="#chip"/></svg><h3>Elección de dispositivo</h3><p>Identifica qué programas usan la CPU, la GPU integrada o la dedicada de NVIDIA o AMD. Reinicia los compatibles con el dispositivo que elijas.</p></article>
+<article><svg aria-hidden="true"><use href="#sliders"/></svg><h3>Reparto de rendimiento</h3><p>Consulta el porcentaje de CPU de cada proceso. Si asignas un 70 % a Firefox, Blender recibe el 30 % restante. Los controles vinculados siempre suman el 100 %.</p></article>
+<article><svg aria-hidden="true"><use href="#shield"/></svg><h3>Alertas de minería</h3><p>Vigía detecta mineros como XMRig, T-Rex y lolMiner. Puedes limitar su consumo, detenerlos o cambiar entre CPU y GPU si lo admiten.</p></article>
+<article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><h3>Términos explicados</h3><p>En una alerta, <code>stratum+tcp</code> indica una conexión a un grupo de minería y <code>--donate-level</code> es el porcentaje donado al autor.</p></article>
+<article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><h3>Reglas que se recuerdan</h3><p>Ajusta el límite de CPU y la prioridad de cada proceso. Vigía recuerda tus reglas y te permite elegir entre el tema claro y el oscuro.</p></article>
+</div></section>
+<section class="wrap" id="instalacion">
+<h2>Instalación</h2>
+<p>Necesitas Arch Linux o una distribución derivada, <code>python</code>, <code>pyside6</code>, <code>python-psutil</code> y <code>polkit</code>. Para NVIDIA, <code>nvidia-utils</code> es opcional.</p>
+<p>Elige uno de estos tres métodos.</p>
+<h3>Instalador descargado</h3>
+<p>Abre una terminal en la carpeta donde guardaste el paquete.</p>
+<div class="command"><code>sudo pacman -U vigia-x86_64.pkg.tar.zst</code><button>Copiar</button></div>
+<h3>Script de instalación</h3>
+<p>Este comando descarga y ejecuta el script. Puedes revisarlo antes desde el enlace de descarga.</p>
+<div class="command"><code>curl -fsSL https://github.com/melvinfranco99/vigia/releases/latest/download/instalar-vigia.sh | bash</code><button>Copiar</button></div>
+<h3>Desde el código fuente</h3>
+<div class="command"><code>git clone https://github.com/melvinfranco99/vigia &amp;&amp; cd vigia/packaging/arch &amp;&amp; makepkg -si</code><button>Copiar</button></div>
+</section>
+<section class="wrap" id="cambio">
+<h2>Cómo funciona el cambio CPU ↔ GPU</h2>
+<p>Un proceso en ejecución no puede migrar en directo. <strong>Guarda tu trabajo antes de cambiar de dispositivo.</strong> Vigía cierra el programa y vuelve a iniciarlo con la configuración elegida. El resultado depende del programa y de sus controladores.</p>
+<ul>
+<li><strong>NVIDIA.</strong> Vigía usa las variables de entorno de PRIME Render Offload para solicitar la GPU dedicada.</li>
+<li><strong>AMD.</strong> Selecciona la GPU mediante <code>DRI_PRIME</code>.</li>
+<li><strong>CPU.</strong> Solicita renderizado por software o usa <code>CUDA_VISIBLE_DEVICES=""</code> para ocultar las GPU a CUDA. El programa necesita admitir la ejecución en CPU.</li>
+<li><strong>Mineros conocidos.</strong> Vigía adapta las opciones al minero. En XMRig, <code>--cuda</code> y <code>--opencl</code> activan los motores correspondientes y <code>--no-cpu</code> desactiva la minería en CPU.</li>
+</ul></section>
+<section class="wrap" id="faq"><h2>Preguntas frecuentes</h2>
+<details><summary>¿Es seguro usar Vigía?</summary><p>Puedes consultar los procesos sin modificarlos. Detener o reiniciar un programa puede hacer que pierdas cambios sin guardar. Revisa la descripción y guarda tu trabajo antes de actuar.</p></details>
+<details><summary>¿Por qué algunos procesos tienen un candado?</summary><p>El candado identifica procesos protegidos, como las tareas del núcleo. Vigía bloquea los cambios para evitar que se interrumpan funciones esenciales del sistema.</p></details>
+<details><summary>¿Necesito permisos de root?</summary><p>Abre Vigía como usuario normal. Solo las acciones que requieren privilegios adicionales solicitan autorización mediante polkit.</p></details>
+</section>
+</main>
+<footer class="wrap bar"><a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#pulse"/></svg>Vigía</a><small>Qt / PySide6 · Licencia MIT</small><a href="https://github.com/melvinfranco99/vigia">GitHub ↗</a></footer>
+</body></html>

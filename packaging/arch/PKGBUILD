@@ -1,0 +1,26 @@
+# Maintainer: melvinfranco99 <https://github.com/melvinfranco99>
+pkgname=vigia
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Monitor de procesos en español: CPU/GPU, detección de minería y reparto de rendimiento"
+arch=('any')
+url="https://github.com/melvinfranco99/vigia"
+license=('MIT')
+depends=('python' 'pyside6' 'python-psutil' 'polkit' 'pciutils' 'hicolor-icon-theme')
+optdepends=('nvidia-utils: uso por proceso de tarjetas NVIDIA (nvidia-smi)'
+            'vulkan-swrast: Vulkan por software al pasar programas al procesador')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/melvinfranco99/vigia/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  install -d "$pkgdir/usr/share/vigia"
+  cp -r vigia "$pkgdir/usr/share/vigia/"
+  find "$pkgdir/usr/share/vigia" -name '__pycache__' -prune -exec rm -rf {} +
+  python -m compileall -q -d /usr/share/vigia "$pkgdir/usr/share/vigia"
+  install -Dm755 data/vigia.sh "$pkgdir/usr/bin/vigia"
+  install -Dm644 data/vigia.desktop "$pkgdir/usr/share/applications/vigia.desktop"
+  install -Dm644 vigia/data/vigia.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/vigia.svg"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

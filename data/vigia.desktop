@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Vigía
+Name[es]=Vigía
+GenericName=Process Monitor
+GenericName[es]=Monitor de procesos
+Comment=See what your computer is doing, explained in Spanish
+Comment[es]=Mira qué está haciendo tu ordenador, explicado en español
+Exec=vigia
+Icon=vigia
+Terminal=false
+Categories=System;Monitor;Qt;
+Keywords=procesos;cpu;gpu;minería;rendimiento;tarjeta gráfica;process;monitor;
+StartupNotify=true
+StartupWMClass=vigia
