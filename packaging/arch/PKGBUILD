@@ -10,7 +10,7 @@ depends=('python' 'pyside6' 'python-psutil' 'polkit' 'pciutils' 'hicolor-icon-th
 optdepends=('nvidia-utils: uso por proceso de tarjetas NVIDIA (nvidia-smi)'
             'vulkan-swrast: Vulkan por software al pasar programas al procesador')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/melvinfranco99/vigia/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('d2cec9fb9b0920d453efe0c1ab695e724fc4aec373f7aee69eb83b37014d213d')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
